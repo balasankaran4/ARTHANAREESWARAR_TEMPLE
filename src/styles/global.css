@@ -1,0 +1,59 @@
+﻿@import 'tailwindcss' source('../');
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/noto-serif-tamil';
+@import '@fontsource-variable/noto-sans-tamil';
+
+@theme static {
+  --color-midnight: #021c21;
+  --color-forest: #07343a;
+  --color-ivory: #fff1d6;
+  --color-sunset: #ff913d;
+  --color-amber-glow: #ffb348;
+  --color-antique: #d49a50;
+  --color-shadow: #061416;
+  --font-display:
+    'Cormorant Garamond Variable', 'Noto Serif Tamil Variable', serif;
+  --font-sans: 'Manrope Variable', 'Noto Sans Tamil Variable', sans-serif;
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1rem, 5vw, 6rem);
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 90rem;
+  --text-hero: clamp(2rem, 10vw, 8rem);
+  --radius-pill: 999px;
+}
+
+@layer base {
+  body {
+    background: var(--color-midnight);
+    color: var(--color-ivory);
+  }
+  h1 {
+    font-size: var(--text-hero);
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+  h1:lang(ta) {
+    font-size: clamp(1.25rem, 6.4vw, 5rem);
+    line-height: 1.6;
+  }
+  h1:lang(ta) span {
+    font-style: normal;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber-glow);
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

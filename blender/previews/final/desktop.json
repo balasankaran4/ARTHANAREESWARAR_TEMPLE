@@ -1,0 +1,67 @@
+{
+  "file": "temple-desktop.glb",
+  "bytes": 27249064,
+  "triangles": 275478,
+  "materials": 4,
+  "gate_triangles": 116000,
+  "textures": {
+    "bake-desktop-Granite ORM": [
+      2048,
+      2048
+    ],
+    "bake-desktop-GraniteDIFFUSE": [
+      2048,
+      2048
+    ],
+    "bake-desktop-GraniteNORMAL": [
+      2048,
+      2048
+    ],
+    "bake-desktop-Rajagopuram ORM": [
+      2048,
+      2048
+    ],
+    "bake-desktop-RajagopuramDIFFUSE": [
+      2048,
+      2048
+    ],
+    "bake-desktop-RajagopuramNORMAL": [
+      2048,
+      2048
+    ]
+  },
+  "names": [
+    "Bushes",
+    "CompoundWalls",
+    "Courtyard",
+    "Grass",
+    "HotspotAnchors",
+    "Mountain",
+    "PathwayGlow",
+    "Rajagopuram",
+    "Rocks",
+    "Staircase",
+    "Trees"
+  ],
+  "extensions": [
+    "KHR_draco_mesh_compression",
+    "EXT_mesh_gpu_instancing"
+  ],
+  "placements": {
+    "Trees": 48,
+    "Grass": 684,
+    "Bushes": 137,
+    "Rocks": 147
+  },
+  "tree_shift": 0.0,
+  "max_tree_ground_delta": 0.0010728836059570312,
+  "samples": 1925,
+  "clearance": 0.022045612335205078,
+  "max_support_gap": 0,
+  "central_lane_hits": 0,
+  "hits_including_post_margins": {
+    "Staircase": 34
+  },
+  "foundation_delta": 0.0001630249023438779,
+  "floating_trunks": 0
+}
