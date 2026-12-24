@@ -84,7 +84,9 @@ export function History() {
   const selectChapter = useCallback((index: number, scroll = false) => {
     const next = (index + historyChapters.length) % historyChapters.length
     setActive(next)
-    if (scroll) document.getElementById(`history-section-${historyChapters[next].id}`)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' })
+    // Keep the interactive chapter panel in view. Scrolling to the placeholder
+    // reading section below made Next appear to leave the chapter page.
+    if (scroll) timelineRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
   }, [])
 
   useEffect(() => {

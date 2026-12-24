@@ -44,7 +44,7 @@
 .history-leaf { position: absolute; z-index: -2; top: 30%; left: 10%; width: 110%; height: 72%; border: 1px solid #cf9a57; border-radius: 48% 5% 45% 3%; background: linear-gradient(100deg,#4c2b1c,#865636 38%,#b37c43 63%,#52321f); transform: rotate(13deg); box-shadow: 0 30px 70px #0007; }
 .history-leaf-b { top: 36%; left: 5%; transform: rotate(18deg); opacity: .55; }
 .history-skip { position: absolute; z-index: 2; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 9px; font-size: 13px; color: #fff1d6bd!important; }
-.history-timeline { padding: 95px clamp(24px, 5.8vw, 104px) 70px; border-top: 1px solid #d49a5033; background: linear-gradient(180deg,#061a1d 0,#021c21 54%,#04191d); }
+.history-timeline { scroll-margin-top: 18px; padding: 95px clamp(24px, 5.8vw, 104px) 70px; border-top: 1px solid #d49a5033; background: linear-gradient(180deg,#061a1d 0,#021c21 54%,#04191d); }
 .history-timeline-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
 .history-timeline-head .history-eyebrow { margin: 0; }
 .history-progress-wrap { width: min(320px, 42vw); display: flex; align-items: center; gap: 14px; color: #fff1d6c4; font-size: 12px; letter-spacing: .1em; }
