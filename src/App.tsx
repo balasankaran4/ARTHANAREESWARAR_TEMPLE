@@ -6,6 +6,8 @@ import { Home } from './pages/Home'
 
 const ModelTest = import.meta.env.DEV ? lazy(() => import('./pages/ModelTest')) : null
 const History = lazy(() => import('./pages/History').then(module => ({ default: module.History })))
+const Library = lazy(() => import('./pages/Library').then(module => ({ default: module.Library })))
+const LibraryDetail = lazy(() => import('./pages/Library').then(module => ({ default: module.LibraryDetail })))
 
 export function App() {
   const { t } = useTranslation()
@@ -16,6 +18,8 @@ export function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="history" element={<Suspense fallback={<div className="min-h-screen bg-midnight" />}><History /></Suspense>} />
+          <Route path="library" element={<Suspense fallback={<div className="min-h-screen bg-midnight" />}><Library /></Suspense>} />
+          <Route path="library/:documentId" element={<Suspense fallback={<div className="min-h-screen bg-midnight" />}><LibraryDetail /></Suspense>} />
           <Route
             path="*"
             element={

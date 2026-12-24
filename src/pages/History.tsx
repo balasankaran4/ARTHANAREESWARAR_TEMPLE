@@ -5,7 +5,8 @@ import { ArrowDown, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Expand, Hea
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { LanguageSwitch } from '../components/ui/LanguageSwitch'
-import { historyChapters } from '../content/history'
+import { historyChapters, historyEntries } from '../content/history'
+import { libraryDocuments } from '../content/library'
 import '../styles/history.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -70,6 +71,10 @@ export function History() {
   const artRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef(false)
   const chapter = historyChapters[active]
+  const activeHistoryEntry = historyEntries.find(entry => entry.chapter === chapter.id)
+  const connectedDocuments = libraryDocuments.filter(document =>
+    document.relatedHistoryIds.includes(chapter.id) || !!activeHistoryEntry?.sourceIds.includes(document.id),
+  )
   const progress = ((active + 1) / historyChapters.length) * 100
   const lensWidth = 900 / zoom
   const lensHeight = 560 / zoom
@@ -110,7 +115,7 @@ export function History() {
   return <main className="history-page" lang={ta ? 'ta' : 'en'} style={{ '--history-font-scale': fontSize } as CSSProperties}>
     <header className="history-mast">
       <Link to="/" className="history-brand" aria-label={t('back')}><span aria-hidden="true"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round"><path d="M1 45h62M4 45l5-11h46l5 11M12 34l4-11h32l4 11M20 23l3-11h18l3 11M27 12V3h10v9"/></svg></span>E-Guide</Link>
-      <nav aria-label={t('menu')}><Link to="/">{t('home')}</Link><span>{t('history')}</span></nav>
+      <nav aria-label={t('menu')}><Link to="/">{t('home')}</Link><span>{t('history')}</span><Link to="/library">{t('library')}</Link></nav>
       <div className="history-preferences"><LanguageSwitch /><span className="history-divider"/><button className="history-size" onClick={() => setFontSize(v => Math.max(.85, v - .1))} aria-label={t('smaller')}>A−</button><button className="history-size" onClick={() => setFontSize(v => Math.min(1.3, v + .1))} aria-label={t('bigger')}>A+</button></div>
     </header>
 
@@ -157,7 +162,7 @@ export function History() {
 
     {notice && <div className="history-toast" role="status">{notice}<button onClick={() => setNotice('')} aria-label={t('close')}><X size={16}/></button></div>}
 
-    {sourcesOpen && <div className="history-overlay" onKeyDown={event => { if (event.key === 'Escape') setSourcesOpen(false) }} onMouseDown={event => { if (event.target === event.currentTarget) setSourcesOpen(false) }}><section className="history-drawer" role="dialog" aria-modal="true" aria-labelledby="history-source-title"><button autoFocus className="history-close" onClick={() => setSourcesOpen(false)} aria-label={t('close')}><X/></button><p className="history-eyebrow">{ta ? chapter.titleTa : chapter.titleEn}</p><h2 id="history-source-title">{t('sourceTitle')}</h2><p>{t('noSources')}</p><div className="history-source-empty"><Info size={20}/><span>{ta ? 'ஆதார இணைப்புகள் உருவாக்கப்படவில்லை.' : 'No source links have been created.'}</span></div></section></div>}
+    {sourcesOpen && <div className="history-overlay" onKeyDown={event => { if (event.key === 'Escape') setSourcesOpen(false) }} onMouseDown={event => { if (event.target === event.currentTarget) setSourcesOpen(false) }}><section className="history-drawer" role="dialog" aria-modal="true" aria-labelledby="history-source-title"><button autoFocus className="history-close" onClick={() => setSourcesOpen(false)} aria-label={t('close')}><X/></button><p className="history-eyebrow">{ta ? chapter.titleTa : chapter.titleEn}</p><h2 id="history-source-title">{t('sourceTitle')}</h2>{connectedDocuments.length ? <ul className="history-source-list">{connectedDocuments.map(document => <li key={document.id}><Link to={`/library/${document.id}`} onClick={() => setSourcesOpen(false)}><span>{ta ? document.titleTa : document.titleEn}</span><small>{document.id}</small></Link></li>)}</ul> : <><p>{t('noSources')}</p><div className="history-source-empty"><Info size={20}/><span>{ta ? 'இந்த அத்தியாயத்துடன் இணைக்கப்பட்ட ஆய்வு செய்யப்பட்ட நூலகப் பதிவுகள் இல்லை.' : 'No reviewed library records are connected to this chapter yet.'}</span></div></>}</section></div>}
 
     {bookOpen && <div className="history-overlay history-book-overlay" onKeyDown={event => { if (event.key === 'Escape') setBookOpen(false) }}><section className="history-book-dialog" role="dialog" aria-modal="true" aria-labelledby="history-book-title"><header><div><p className="history-eyebrow">{t('bookTitle')}</p><h2 id="history-book-title">{ta ? historyChapters[page].titleTa : historyChapters[page].titleEn}</h2></div><button autoFocus className="history-close" onClick={() => setBookOpen(false)} aria-label={t('close')}><X/></button></header><div className="history-book-tools"><button onClick={() => setFontSize(v => Math.max(.85, v - .1))} aria-label={t('smaller')}><Minus/></button><span>{t('page')} {String(page + 1).padStart(2, '0')}</span><button onClick={() => setFontSize(v => Math.min(1.4, v + .1))} aria-label={t('bigger')}><Plus/></button><button onClick={event => { const el = event.currentTarget.closest('.history-book-dialog'); if (el?.requestFullscreen) void el.requestFullscreen() }} aria-label={t('fullscreen')}><Expand/></button><button className={simple ? 'selected' : ''} onClick={() => setSimple(v => !v)}>{t('normal')}</button></div><div key={page} className={'history-book-page' + (simple ? ' simple' : '')} style={{ '--reading-scale': fontSize } as CSSProperties}><span className="history-page-number">{String(page + 1).padStart(2, '0')}</span><p className="history-page-kicker">{t('placeholder')}</p><h3>{ta ? historyChapters[page].titleTa : historyChapters[page].titleEn}</h3><p>{t('bookPending')}</p><p className="history-page-note">{t('noClaim')}</p></div><footer><button onClick={() => setPage(v => (v + historyChapters.length - 1) % historyChapters.length)}><ChevronLeft/>{t('previous')}</button><button onClick={() => setPage(v => (v + 1) % historyChapters.length)}>{t('next')}<ChevronRight/></button></footer></section></div>}
   </main>

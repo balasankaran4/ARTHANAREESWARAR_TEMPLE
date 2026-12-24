@@ -136,7 +136,7 @@ export function Home() {
                 {t('explore')}
               </button>
               <Link to="/history">{t('history')}</Link>
-              <button onClick={() => preview('library')}>{t('library')}</button>
+              <Link to="/library">{t('library')}</Link>
             </nav>
             <div className="prefs">
               <LanguageSwitch />
