@@ -47,9 +47,9 @@ export function CinematicHomeScene({
     e.front.scale.set(width, 1, 1)
     e.front.position.z = 1
     // Orthographic framing needs a uniform scale change as well as depth.
-    const scale = mobile ? Math.min(.35, aspect * .69) : Math.min(.66, .50 + .085 * aspect)
-    const centerX = mobile ? .83 * scale : aspect * 2.12 + .8
-    const baseY = mobile ? -2.61 : -2.04
+    const scale = mobile ? Math.min(.35, aspect * .69) : Math.min(.70, .52 + .085 * aspect)
+    const centerX = mobile ? .83 * scale : aspect * 2.12 + .55
+    const baseY = mobile ? -2.61 : -.75
     const depth = -8.25
     if (mount.current) {
       mount.current.rotation.set(mobile ? .22 : .235, mobile ? -.22 : -.405, 0)

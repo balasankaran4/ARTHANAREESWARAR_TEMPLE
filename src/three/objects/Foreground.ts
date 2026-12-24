@@ -113,7 +113,7 @@ export function WoodenDoors(p: T.Group, wood: T.Texture) {
   const pivots = [-1, 1].map(side => {
     const pivot = group(p, 8 * side, 0, 10)
     const panel = group(pivot)
-    panel.scale.x = -side
+    panel.scale.x = -side * 1.08
     part(panel, new T.Mesh(carving, teak), 1.425, 0, 0)
     solid(panel, new T.BoxGeometry(), dark, 1.425, 0, -.14, 2.85, 10.6, .31)
     const boss = batch(panel, new T.SphereGeometry(1, 18, 12), brass, 32)
