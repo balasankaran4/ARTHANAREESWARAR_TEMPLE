@@ -1,0 +1,15 @@
+.site { width: 100%; min-width: 0; overflow-x: clip; background: #021b20; }
+.site .mast, .site .history-mast, .site .library-header { display: none !important; }
+.site-section > * { transform-origin: 50% 0; }
+.site-nav { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px clamp(16px, 5vw, 80px); background: #021b20e6; backdrop-filter: blur(10px); color: #fff1d6; }
+.site-brand { font-family: var(--font-display); font-size: 26px; cursor: pointer; }
+.site-nav nav { display: flex; gap: clamp(20px, 3vw, 48px); }
+.site-nav nav a { padding: 10px 0; border-bottom: 2px solid transparent; font-size: calc(15px * var(--text-scale, 1)); }
+.site-nav nav a[aria-current="true"] { border-color: #ff923e; }
+.site-prefs { display: flex; align-items: center; gap: 8px; }
+.site:has(.home.exploring) .site-nav { display: none; }
+.site #history, .site #library { scroll-margin-top: 0; }
+@media (max-width: 700px) {
+  .site-nav { flex-wrap: wrap; row-gap: 0; }
+  .site-nav nav { order: 3; width: 100%; justify-content: center; }
+}
